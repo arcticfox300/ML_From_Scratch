@@ -1,0 +1,13 @@
+# IDE settings
+.idea/
+
+# Generated Python bytecode
+__pycache__/
+*.py[cod]
+
+# Jupyter checkpoint files
+.ipynb_checkpoints/
+
+# Local virtual environments
+.venv/
+venv/
