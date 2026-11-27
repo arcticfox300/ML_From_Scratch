@@ -1,7 +1,7 @@
 import numpy as np
 
 class LinearRegression:
-    def __init__(self, max_iter=100, lr=1e-1, verbose=False):
+    def __init__(self, max_iter=100, lr=1e-4, verbose=False):
         self.W = None
         self.b = None
         self.verbose = verbose
@@ -19,7 +19,7 @@ class LinearRegression:
             error = (y - y_pred)
 
             w_gradient = -2 * (X.T @ error) / X.shape[0]
-            b_gradient = -2 * np.mean(error)
+            b_gradient = -2 * error.mean()
 
             self.W -= self.lr * w_gradient
             self.b -= self.lr * b_gradient

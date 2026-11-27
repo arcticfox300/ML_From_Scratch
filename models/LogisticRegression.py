@@ -1,7 +1,7 @@
 import numpy as np
 
 class LogisticRegression:
-    def __init__(self, max_iter=100, lr=1e-1, threshold=0.5, verbose=False):
+    def __init__(self, max_iter=100, lr=1e-4, threshold=0.5, verbose=False):
         self.max_iter = max_iter
         self.lr = lr
         self.threshold = threshold
@@ -24,18 +24,18 @@ class LogisticRegression:
         self.b = np.random.random()
 
         for epoch in range(self.max_iter):
-            y_pred = self._sigmoid(X @ self.W.T + self.b)
+            y_pred = self._sigmoid(X @ self.W + self.b)
             error = y_pred - y
 
-            w_gradient = (X.T @ error).mean()
+            w_gradient = (X.T @ error) / X.shape[0]
             b_gradient = error.mean()
 
             self.W -= self.lr * w_gradient
             self.b -= self.lr * b_gradient
 
-            if epoch % 10 == 0:
+            if epoch % 10 == 0 and self.verbose:
                 print(f"Epoch: {epoch} ", self._log_loss(y, y_pred))
 
     def predict(self, X):
-        y = self._sigmoid(X @ self.W.T + self.b)
+        y = self._sigmoid(X @ self.W + self.b)
         return y > self.threshold
